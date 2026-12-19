@@ -1,0 +1,8 @@
+{
+  "name": "prelegal-frontend",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test nda.test.js"
+  }
+}
