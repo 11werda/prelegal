@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prelegal · Mutual NDA Creator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>Prelegal</strong>
+      <span class="sub">Mutual NDA Creator</span>
+    </div>
+    <button type="button" id="download">Download PDF</button>
+  </header>
+
+  <main class="layout">
+    <form id="nda-form" class="panel" autocomplete="off">
+      <h2>Agreement details</h2>
+
+      <label>Purpose
+        <textarea name="purpose" rows="3"></textarea>
+        <small>How Confidential Information may be used</small>
+      </label>
+
+      <label>Effective Date
+        <input type="date" name="effectiveDate">
+      </label>
+
+      <fieldset>
+        <legend>MNDA Term</legend>
+        <label class="inline"><input type="radio" name="mndaTermType" value="years">
+          Expires <input type="number" name="mndaTermYears" min="1" class="num"> year(s) from Effective Date</label>
+        <label class="inline"><input type="radio" name="mndaTermType" value="until-terminated">
+          Continues until terminated</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Term of Confidentiality</legend>
+        <label class="inline"><input type="radio" name="confTermType" value="years">
+          <input type="number" name="confTermYears" min="1" class="num"> year(s) from Effective Date</label>
+        <label class="inline"><input type="radio" name="confTermType" value="perpetual">
+          In perpetuity</label>
+      </fieldset>
+
+      <label>Governing Law (state)
+        <input type="text" name="governingLaw" placeholder="e.g. Delaware">
+      </label>
+
+      <label>Jurisdiction
+        <input type="text" name="jurisdiction" placeholder="e.g. New Castle, DE">
+      </label>
+
+      <label>MNDA Modifications
+        <textarea name="modifications" rows="2" placeholder="Optional"></textarea>
+      </label>
+
+      <div class="parties">
+        <fieldset>
+          <legend>Party 1</legend>
+          <label>Name <input type="text" name="party1.name"></label>
+          <label>Title <input type="text" name="party1.title"></label>
+          <label>Company <input type="text" name="party1.company"></label>
+          <label>Notice Address <input type="text" name="party1.address" placeholder="Email or postal address"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Party 2</legend>
+          <label>Name <input type="text" name="party2.name"></label>
+          <label>Title <input type="text" name="party2.title"></label>
+          <label>Company <input type="text" name="party2.company"></label>
+          <label>Notice Address <input type="text" name="party2.address" placeholder="Email or postal address"></label>
+        </fieldset>
+      </div>
+    </form>
+
+    <article id="document" class="document" aria-live="polite"></article>
+  </main>
+
+  <script src="nda.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("nda-form");
+      const output = document.getElementById("document");
+
+      function today() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      }
+
+      // Seed the form with the template defaults.
+      const initial = { ...Nda.DEFAULTS, effectiveDate: today() };
+      for (const el of form.elements) {
+        if (!el.name) continue;
+        const [group, key] = el.name.split(".");
+        const value = key ? initial[group][key] : initial[group];
+        if (el.type === "radio") el.checked = el.value === value;
+        else el.value = value;
+      }
+
+      function readForm() {
+        const data = { party1: {}, party2: {} };
+        for (const el of form.elements) {
+          if (!el.name || (el.type === "radio" && !el.checked)) continue;
+          const [group, key] = el.name.split(".");
+          if (key) data[group][key] = el.value;
+          else data[group] = el.value;
+        }
+        return data;
+      }
+
+      function render() {
+        output.innerHTML = Nda.renderNda(readForm());
+      }
+
+      form.addEventListener("input", render);
+      document.getElementById("download").addEventListener("click", () => window.print());
+      render();
+    })();
+  </script>
+</body>
+</html>

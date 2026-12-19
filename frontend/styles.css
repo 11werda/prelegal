@@ -1,0 +1,118 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+/* ---------- App chrome ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #e4e4e7;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.topbar .sub { color: #71717a; margin-left: 0.5rem; }
+.topbar button {
+  background: #18181b;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.topbar button:hover { background: #3f3f46; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- Form ---------- */
+.panel {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+.panel h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.panel label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.9rem; }
+.panel small { display: block; font-weight: 400; color: #71717a; margin-top: 0.2rem; }
+.panel input[type="text"],
+.panel input[type="date"],
+.panel textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 400;
+}
+.panel fieldset { border: 1px solid #e4e4e7; border-radius: 6px; margin: 0 0 0.9rem; padding: 0.6rem 0.8rem 0.2rem; }
+.panel legend { font-size: 0.85rem; font-weight: 600; padding: 0 0.3rem; }
+.panel label.inline { font-weight: 400; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+.panel .num { width: 4rem; padding: 0.25rem 0.4rem; border: 1px solid #d4d4d8; border-radius: 5px; font: inherit; }
+.parties { display: grid; grid-template-columns: 1fr; gap: 0; }
+
+/* ---------- Document ---------- */
+.document {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 3rem 3.5rem;
+  max-width: 850px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.document h1 { text-align: center; font-size: 1.6rem; margin-top: 0; }
+.document h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 2rem; }
+.document h3 { font-size: 1rem; margin: 1.4rem 0 0.3rem; }
+.document .hint { font-size: 0.8rem; color: #71717a; font-style: italic; margin: 0 0 0.3rem; }
+.document .checks { list-style: none; padding-left: 0.5rem; }
+.document .box { font-size: 1.1rem; margin-right: 0.3rem; }
+.document .filled { background: #fef9c3; padding: 0 2px; border-radius: 2px; white-space: pre-wrap; }
+.document .blank { background: #fee2e2; color: #b91c1c; padding: 0 2px; border-radius: 2px; }
+.document .ref { text-decoration: underline; }
+.document .terms li { margin-bottom: 0.8rem; text-align: justify; }
+.document .license { font-size: 0.8rem; color: #71717a; margin-top: 1.5rem; }
+.document a { color: inherit; }
+
+.signatures { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.signatures th, .signatures td { border: 1px solid #a1a1aa; padding: 0.5rem; text-align: left; vertical-align: top; }
+.signatures thead th { text-align: center; background: #f4f4f5; }
+.signatures tbody th { width: 22%; font-weight: 600; }
+.signatures tbody tr:first-child td { height: 3rem; } /* room to sign */
+
+/* ---------- Print / PDF: only the document ---------- */
+@media print {
+  @page { margin: 2cm; }
+  body { background: #fff; }
+  .topbar, .panel { display: none; }
+  .layout { display: block; padding: 0; }
+  .document { border: 0; padding: 0; max-width: none; font-size: 11pt; }
+  .document .filled { background: none; padding: 0; }
+  .document .blank { background: none; color: inherit; }
+  .page-break { break-before: page; }
+  .signatures, .terms li { break-inside: avoid; }
+}
